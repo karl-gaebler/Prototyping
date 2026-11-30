@@ -5,6 +5,7 @@ const today = new Date().toISOString().slice(0, 10);
 const state = {
   view: "rooms",
   date: today,
+  campus: "Alle",
   building: "Alle",
   minCapacity: "",
   equipment: "",
@@ -48,27 +49,33 @@ function showToast(message) {
 function setView(view) {
   state.view = view;
   document.querySelectorAll(".nav-button").forEach((button) => {
-    button.classList.toggle("active", button.dataset.view === view);
+    const isActive = button.dataset.view === view;
+    button.classList.toggle("active", isActive);
+    if (isActive) button.setAttribute("aria-current", "page");
+    else button.removeAttribute("aria-current");
   });
   if (view === "rooms") renderRooms();
   if (view === "reservations") renderReservations();
 }
 
 function renderRooms() {
+  const campuses = ["Alle", ...new Set(rooms.map((room) => room.campus))];
   const buildings = ["Alle", ...new Set(rooms.map((room) => room.building))];
   const equipment = ["Alle", ...new Set(rooms.flatMap((room) => room.equipment))];
 
   const filteredRooms = rooms.filter((room) => {
+    const matchesCampus = state.campus === "Alle" || room.campus === state.campus;
     const matchesBuilding = state.building === "Alle" || room.building === state.building;
     const matchesCapacity = !state.minCapacity || room.capacity >= Number(state.minCapacity);
     const matchesEquipment = state.equipment === "" ||
       state.equipment === "Alle" ||
       room.equipment.includes(state.equipment);
-    return matchesBuilding && matchesCapacity && matchesEquipment;
+    return matchesCampus && matchesBuilding && matchesCapacity && matchesEquipment;
   });
 
   app.innerHTML = `
     <section class="page-heading">
+      <span class="page-eyebrow">RAUM FINDEN · IDEEN TEILEN</span>
       <h1>Verfügbaren Raum finden</h1>
       <p>Filtern Sie Räume und reservieren Sie einen freien Zeitpunkt.</p>
     </section>
@@ -77,6 +84,14 @@ function renderRooms() {
       <div class="field">
         <label for="date">Datum</label>
         <input id="date" name="date" type="date" value="${state.date}" required>
+      </div>
+      <div class="field">
+        <label for="campus">HTW-Standort</label>
+        <select id="campus" name="campus">
+          ${campuses.map((campus) => `
+            <option ${campus === state.campus ? "selected" : ""}>${campus}</option>
+          `).join("")}
+        </select>
       </div>
       <div class="field">
         <label for="building">Gebäude</label>
@@ -102,13 +117,19 @@ function renderRooms() {
       <button class="primary" type="submit">Suchen</button>
     </form>
 
+    <div class="section-heading">
+      <h2>Passende Räume</h2>
+      <span class="result-count">${filteredRooms.length} ${filteredRooms.length === 1 ? "Raum" : "Räume"}</span>
+    </div>
+
     ${filteredRooms.length ? `
       <section class="room-grid" aria-label="Verfügbare Räume">
         ${filteredRooms.map((room) => `
           <article class="card">
             <h2>${room.name}</h2>
             <div class="room-meta">
-              ${room.building}<br>
+              ${room.campus}<br>
+              ${room.building} ·
               ${room.capacity} Plätze
             </div>
             <div class="equipment" aria-label="Ausstattung">
@@ -132,6 +153,7 @@ function renderRooms() {
     event.preventDefault();
     const form = new FormData(event.currentTarget);
     state.date = String(form.get("date"));
+    state.campus = String(form.get("campus"));
     state.building = String(form.get("building"));
     state.minCapacity = String(form.get("capacity"));
     state.equipment = String(form.get("equipment"));
@@ -155,7 +177,7 @@ function renderReservationForm(roomId) {
     <section class="layout">
       <article class="panel">
         <h2>${room.name}</h2>
-        <p class="room-meta">${room.building} · ${room.capacity} Plätze · ${room.equipment.join(", ")}</p>
+        <p class="room-meta">${room.campus} · ${room.building} · ${room.capacity} Plätze · ${room.equipment.join(", ")}</p>
         <h3>Datum: ${formatDate(state.date)}</h3>
         <p>Wählen Sie eine Startzeit. Die Reservierung dauert eine Stunde.</p>
         <div class="slot-grid" aria-label="Verfügbare Startzeiten">
@@ -176,6 +198,7 @@ function renderReservationForm(roomId) {
         <h2>Reservierung prüfen</h2>
         <dl class="summary">
           <dt>Raum</dt><dd>${room.name}</dd>
+          <dt>Standort</dt><dd>${room.campus}</dd>
           <dt>Datum</dt><dd>${formatDate(state.date)}</dd>
           <dt>Zeit</dt><dd id="summary-time">Bitte wählen</dd>
           <dt>Dauer</dt><dd>1 Stunde</dd>
@@ -216,6 +239,7 @@ function confirmReservation() {
     id: `res-${Date.now()}`,
     roomId: room.id,
     roomName: room.name,
+    campus: room.campus,
     date: state.date,
     start: state.selectedSlot,
     end: nextHour(state.selectedSlot),
@@ -233,6 +257,7 @@ function renderReservations() {
 
   app.innerHTML = `
     <section class="page-heading">
+      <span class="page-eyebrow">MEIN CAMPUS · MEINE ZEIT</span>
       <h1>Meine Reservierungen</h1>
       <p>Aktive Reservierungen für Ihre Gruppenarbeit.</p>
     </section>
@@ -242,6 +267,7 @@ function renderReservations() {
           <article class="reservation-card">
             <div>
               <h2>${reservation.roomName}</h2>
+              <p>${reservation.campus}</p>
               <p>${formatDate(reservation.date)}</p>
               <p>${reservation.start}–${reservation.end} Uhr</p>
             </div>

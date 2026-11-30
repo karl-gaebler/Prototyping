@@ -8,7 +8,7 @@ Der Prototyp benötigt weder Installation noch Build-Schritt:
 
 1. Öffnen Sie den Ordner `prototype` im Datei-Explorer.
 2. Öffnen Sie `index.html` in einem aktuellen Browser (zum Beispiel Firefox, Chrome, Edge oder Safari).
-3. Die Startseite **„Verfügbaren Raum finden“** mit fünf Beispielsräumen sollte erscheinen.
+3. Die Startseite **„Verfügbaren Raum finden“** mit sechs Beispielsräumen sollte erscheinen.
 
 Falls Ihr Browser die lokale Datei nicht korrekt lädt, starten Sie im Stammverzeichnis des Repositorys einen lokalen Webserver:
 
@@ -20,17 +20,19 @@ Rufen Sie dann im Browser <http://localhost:8000> auf. Beenden Sie den Server an
 
 ## 2. Räume suchen und filtern
 
-Auf der Seite **„Verfügbaren Raum finden“** stehen die Filter **Datum**, **Gebäude**, **Mindestens Plätze** und **Ausstattung** zur Verfügung.
+Auf der Seite **„Verfügbaren Raum finden“** stehen die Filter **Datum**, **HTW-Standort**, **Gebäude**, **Mindestens Plätze** und **Ausstattung** zur Verfügung. Die Räume sind auf die Campusse **Treskowallee** und **Wilhelminenhof** verteilt.
 
 1. Lassen Sie zunächst alle Filter unverändert und klicken Sie auf **Suchen**.
-   - Erwartung: Alle fünf Räume werden angezeigt.
-2. Wählen Sie als Gebäude **Gebäude B**, geben Sie bei **Mindestens Plätze** `10` ein und klicken Sie auf **Suchen**.
+   - Erwartung: Alle sechs Räume beider Standorte werden angezeigt.
+2. Wählen Sie als HTW-Standort **Campus Treskowallee** und klicken Sie auf **Suchen**.
+   - Erwartung: Nur die drei Räume in Treskowallee werden angezeigt.
+3. Wählen Sie als HTW-Standort **Campus Wilhelminenhof**, als Gebäude **Gebäude B**, geben Sie bei **Mindestens Plätze** `10` ein und klicken Sie auf **Suchen**.
    - Erwartung: Nur **Raum B204** wird angezeigt (10 Plätze).
-3. Wählen Sie bei der Ausstattung **Whiteboard** und klicken Sie erneut auf **Suchen**.
+4. Wählen Sie bei der Ausstattung **Whiteboard** und klicken Sie erneut auf **Suchen**.
    - Erwartung: Es erscheint **„Keine Räume gefunden“**, da B204 kein Whiteboard hat.
-4. Ändern Sie das Gebäude zu **Alle**, lassen Sie die Mindestkapazität auf `10` und wählen Sie **Beamer**.
+5. Ändern Sie den HTW-Standort und das Gebäude zu **Alle**, lassen Sie die Mindestkapazität auf `10` und wählen Sie **Beamer**.
    - Erwartung: Es erscheinen **Raum A205**, **Raum B204** und **Raum C301**.
-5. Ändern Sie die Mindestkapazität auf `30` und klicken Sie auf **Suchen**.
+6. Ändern Sie die Mindestkapazität auf `30` und klicken Sie auf **Suchen**.
    - Erwartung: Es erscheint **„Keine Räume gefunden“**. Ändern Sie die Filter wieder, um Räume zu sehen.
 
 ## 3. Reservierung anlegen
@@ -74,7 +76,7 @@ Auf der Seite **„Verfügbaren Raum finden“** stehen die Filter **Datum**, **
 
 ## Hinweise zur Testumgebung
 
-- Die Beispieldaten enthalten fünf Räume: A101, A205, B112, B204 und C301.
+- Die Beispieldaten enthalten sechs Räume auf dem Campus Treskowallee (A101, A205, B112) und dem Campus Wilhelminenhof (B204, C301, D110).
 - Im Ausgangszustand gibt es keine Reservierungen. Reservierungen werden nur im Arbeitsspeicher des geöffneten Browser-Tabs gehalten.
 - Ein Neuladen der Seite oder Schließen des Tabs setzt die Reservierungen zurück. Sie werden weder gespeichert noch zwischen Tabs oder Personen geteilt.
 - Jede Reservierung dauert genau eine Stunde. Die angebotenen Startzeiten reichen von **08:00 Uhr** bis **18:00 Uhr** in einstündigen Abständen.

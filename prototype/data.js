@@ -2,6 +2,7 @@ const rooms = [
   {
     id: "a101",
     name: "Raum A101",
+    campus: "Campus Treskowallee",
     building: "Gebäude A",
     capacity: 8,
     equipment: ["Whiteboard", "Beamer"],
@@ -9,6 +10,7 @@ const rooms = [
   {
     id: "a205",
     name: "Raum A205",
+    campus: "Campus Treskowallee",
     building: "Gebäude A",
     capacity: 12,
     equipment: ["Whiteboard", "Beamer", "Team-Tische"],
@@ -16,6 +18,7 @@ const rooms = [
   {
     id: "b112",
     name: "Raum B112",
+    campus: "Campus Treskowallee",
     building: "Gebäude B",
     capacity: 6,
     equipment: ["Whiteboard"],
@@ -23,6 +26,7 @@ const rooms = [
   {
     id: "b204",
     name: "Raum B204",
+    campus: "Campus Wilhelminenhof",
     building: "Gebäude B",
     capacity: 10,
     equipment: ["Beamer", "Team-Tische"],
@@ -30,8 +34,17 @@ const rooms = [
   {
     id: "c301",
     name: "Raum C301",
+    campus: "Campus Wilhelminenhof",
     building: "Gebäude C",
     capacity: 16,
     equipment: ["Whiteboard", "Beamer", "Video"],
+  },
+  {
+    id: "d110",
+    name: "Raum D110",
+    campus: "Campus Wilhelminenhof",
+    building: "Gebäude D",
+    capacity: 8,
+    equipment: ["Whiteboard", "Team-Tische"],
   },
 ];

@@ -3,21 +3,27 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Raumreservierung</title>
+  <title>HTW Berlin · Raumreservierung</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <header class="topbar">
-    <button class="brand" type="button" data-view="rooms" aria-label="Zur Raumübersicht">
-      <span class="brand-mark" aria-hidden="true">RR</span>
-      <span>Raumreservierung</span>
-    </button>
-    <nav aria-label="Hauptnavigation">
-      <button class="nav-button active" type="button" data-view="rooms">Räume</button>
-      <button class="nav-button" type="button" data-view="reservations">Meine Reservierungen</button>
-    </nav>
+    <div class="topbar-inner">
+      <button class="brand" type="button" data-view="rooms" aria-label="HTW Berlin – Zur Raumübersicht">
+        <img class="brand-mark" src="assets/htw-logo.svg" alt="HTW Berlin">
+        <span class="brand-copy">
+          <span class="brand-name">raumzeit</span>
+          <span class="brand-caption">HTW BERLIN · RAUMRESERVIERUNG</span>
+        </span>
+      </button>
+      <nav aria-label="Hauptnavigation">
+        <button class="nav-button active" type="button" data-view="rooms" aria-current="page">Räume</button>
+        <button class="nav-button" type="button" data-view="reservations">Meine Reservierungen</button>
+      </nav>
+    </div>
   </header>
 
+  <a class="skip-link" href="#app">Zum Inhalt springen</a>
   <main id="app"></main>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
