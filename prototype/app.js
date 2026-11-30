@@ -76,7 +76,7 @@ function renderRooms() {
   app.innerHTML = `
     <section class="page-heading">
       <span class="page-eyebrow">RAUM FINDEN · IDEEN TEILEN</span>
-      <h1>Verfügbaren Raum finden</h1>
+      <h1>Raum-Reservierung der HTW Berlin</h1>
       <p>Filtern Sie Räume und reservieren Sie einen freien Zeitpunkt.</p>
     </section>
 

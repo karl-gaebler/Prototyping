@@ -3,6 +3,8 @@
   --forest: #20493d;
   --forest-dark: #173a30;
   --forest-soft: #e8f0eb;
+  --htw-green: #76b82a;
+  --htw-green-hover: #69a622;
   --ink: #20302b;
   --muted: #74817b;
   --line: #e4e9e3;
@@ -126,7 +128,7 @@ nav {
 }
 
 .nav-button:hover {
-  color: var(--forest);
+  color: var(--htw-green-hover);
 }
 
 .nav-button.active {
@@ -262,15 +264,16 @@ main {
 }
 
 .primary {
-  border: 1px solid var(--forest);
-  background: var(--forest);
-  color: white;
+  border: 1px solid var(--htw-green);
+  background: var(--htw-green);
+  color: var(--ink);
   box-shadow: 0 4px 10px rgb(32 73 61 / 13%);
 }
 
 .primary:hover:not(:disabled) {
   transform: translateY(-1px);
-  background: var(--forest-dark);
+  border-color: var(--htw-green-hover);
+  background: var(--htw-green-hover);
   box-shadow: 0 6px 15px rgb(32 73 61 / 18%);
 }
 
@@ -461,9 +464,9 @@ main {
 }
 
 .slot.selected {
-  border-color: var(--forest);
-  background: var(--forest);
-  color: white;
+  border-color: var(--htw-green);
+  background: var(--htw-green);
+  color: var(--ink);
   box-shadow: 0 4px 10px rgb(32 73 61 / 15%);
 }
 
