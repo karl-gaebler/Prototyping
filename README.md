@@ -1,7 +1,7 @@
 # Prototyping
-Dieses Repository wird erstellt um für das Modul Softwareentwicklung einen eigenen Prototypen zu erstellen.
+Dieses Repository enthält einen Prototypen eines Tools, um Raumreservierungen in der Uni vorzunehmen. Das Projekt ist ein Teil des Moduls Softwareentwicklung.
 
-## Raum-Reservierung der HTW Berlin
+## Prototyp für die Raum-Reservierung an der HTW Berlin
 
 [Prototyp online öffnen](https://karl-gaebler.github.io/Prototyping/)
 
